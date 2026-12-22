@@ -7,6 +7,7 @@ import SobreNos from "./pages/SobreNos";
 import Contato from "./pages/Contato";
 import Login from "./pages/Login";
 import Gestor from "./pages/Gestor";
+import Aluno from "./pages/Aluno";
 import { supabase } from "./lib/supabase";
 
 export type Perfil =
@@ -39,6 +40,11 @@ function App() {
 
   const [gestorAutenticado, setGestorAutenticado] =
     useState(false);
+
+  const [alunoAutenticado, setAlunoAutenticado] =
+    useState(false);
+
+  const [nomeAluno, setNomeAluno] = useState("");
 
   const [mostrarSite, setMostrarSite] = useState(
     () => ["inicio", "sobre", "contato"].includes(
@@ -73,6 +79,13 @@ function App() {
         setMostrarSite(false);
         setPerfilSelecionado(null);
       }
+
+      if (perfil === "Aluno") {
+        setNomeAluno(eventoPersonalizado.detail?.nome ?? "");
+        setAlunoAutenticado(true);
+        setMostrarSite(false);
+        setPerfilSelecionado(null);
+      }
     };
 
     const voltarParaSite = () => {
@@ -93,17 +106,23 @@ function App() {
 
       if (!data.session) {
         setGestorAutenticado(false);
+        setAlunoAutenticado(false);
         return;
       }
 
       const { data: perfil, error } = await supabase
         .from("profiles")
-        .select("tipo_perfil")
+        .select("nome, tipo_perfil")
         .eq("id", data.session.user.id)
         .single();
 
       if (!error && perfil?.tipo_perfil === "Gestor") {
         setGestorAutenticado(true);
+      }
+
+      if (!error && perfil?.tipo_perfil === "Aluno") {
+        setNomeAluno(perfil.nome ?? "");
+        setAlunoAutenticado(true);
       }
     };
 
@@ -111,6 +130,7 @@ function App() {
       (_evento, sessao) => {
         if (!sessao) {
           setGestorAutenticado(false);
+          setAlunoAutenticado(false);
           setMostrarSite(true);
           return;
         }
@@ -188,6 +208,10 @@ function App() {
 
   if (gestorAutenticado && !mostrarSite) {
     return <Gestor />;
+  }
+
+  if (alunoAutenticado && !mostrarSite) {
+    return <Aluno nome={nomeAluno} />;
   }
 
   if (perfilSelecionado) {

@@ -1,0 +1,81 @@
+.aluno-layout{display:flex;min-height:100vh;background:#eef6ff;color:#102e5c;font-family:inherit}
+.aluno-sidebar{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid #dbeafe;padding:20px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;box-sizing:border-box}
+.aluno-logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;color:#1677d2}
+.aluno-logo img{width:46px;height:46px;object-fit:contain}
+.aluno-logo strong{color:#ff8a00}
+.aluno-sidebar nav{display:grid;gap:8px}
+.aluno-sidebar nav button{border:0;background:transparent;color:#102e5c;text-align:left;font-size:17px;font-weight:700;padding:13px 16px;border-radius:14px;cursor:pointer}
+.aluno-sidebar nav button.ativo{background:#1677d2;color:#fff}
+.aluno-sidebar-raposa{margin-top:auto;width:100%;border-radius:18px;object-fit:cover}
+.aluno-main{flex:1;min-width:0;padding:0 24px 32px}
+.aluno-topo{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#e3f0ff;margin:0 -24px 20px;padding:16px 24px}
+.aluno-topo h1{font-size:clamp(22px,3vw,32px);margin:0}
+.aluno-topo-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.aluno-topo-acoes button{border:1px solid #bcd8f5;background:#fff;color:#102e5c;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer}
+.aluno-xp{background:#fff7e6;border:1px solid #ffd9a0;border-radius:999px;padding:9px 15px;font-weight:800}
+.aluno-conteudo{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
+.aluno-banner{background:linear-gradient(120deg,#bfe3ff,#e8f7ff);border-radius:24px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;overflow:hidden}
+.aluno-banner h2{font-size:clamp(30px,4.5vw,52px);line-height:1.08;margin:0 0 20px}
+.aluno-banner h2 strong{color:#ff7a00}
+.aluno-banner img{width:min(300px,42%);border-radius:20px;object-fit:cover}
+.aluno-secao-titulo{font-size:22px;margin:24px 0 14px}
+.aluno-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.aluno-area{border:1px solid #dbeafe;border-radius:20px;padding:20px 14px;display:grid;justify-items:center;gap:8px;text-align:center;color:#102e5c;cursor:pointer;font:inherit}
+.aluno-area strong{font-size:20px}
+.aluno-area-icone{font-size:34px;font-weight:900;min-height:44px}
+.area-letras{background:#e3efff}.area-sons{background:#fff3cf}.area-palavras{background:#dff7e8}.area-silabas{background:#f1e6ff}.area-fonetica{background:#e3efff}
+.aluno-seta{background:#1677d2;color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.aluno-feito{color:#15803d;font-weight:800}
+.aluno-lateral{display:grid;gap:16px}
+.aluno-mini{background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:18px;text-align:center}
+.aluno-mini h3{margin:-18px -18px 16px;padding:12px;border-radius:20px 20px 0 0;background:#1677d2;color:#fff;text-align:left}
+.aluno-mini.sequencia h3{background:#fbbf24;color:#102e5c}
+.aluno-mini.sequencia strong{font-size:30px}
+.aluno-anel{width:118px;height:118px;border-radius:50%;margin:0 auto;display:grid;place-items:center}
+.aluno-anel span{background:#fff;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900}
+.aluno-medalhas{font-size:38px;letter-spacing:8px}
+.aluno-atividade{max-width:760px;margin:0 auto}
+.aluno-atividade-topo{display:flex;align-items:center;gap:14px;font-weight:900;margin-bottom:18px}
+.aluno-fechar{border:0;background:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;color:#102e5c}
+.aluno-barra{flex:1;height:14px;background:#dbeafe;border-radius:99px;overflow:hidden}
+.aluno-barra span{display:block;height:100%;background:#ff8a00;border-radius:99px;transition:width .3s}
+.aluno-barra.grande{margin:20px 0}
+.aluno-cartao,.aluno-feedback{background:#fff;border:1px solid #dbeafe;border-radius:24px;padding:30px;text-align:center;box-shadow:0 10px 30px rgba(16,46,92,.08)}
+.aluno-cartao h2,.aluno-feedback h2{font-size:clamp(26px,4vw,38px);margin:10px 0 16px}
+.aluno-etiqueta{color:#ff7a00;font-weight:900;letter-spacing:1.5px}
+.aluno-destaque{font-size:clamp(52px,10vw,92px);font-weight:900;color:#1677d2;margin:18px 0}
+.aluno-exemplo{background:#eef6ff;border-radius:16px;padding:16px;font-size:19px}
+.aluno-botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.aluno-botao{border:2px solid #bcd8f5;background:#fff;color:#102e5c;border-radius:16px;padding:14px 26px;font-size:17px;font-weight:900;cursor:pointer}
+.aluno-botao.principal{background:#ff8a00;border-color:#ff8a00;color:#fff}
+.aluno-botao.banner{background:#1677d2;border-color:#1677d2;color:#fff;border-radius:999px}
+.aluno-botao.audio{background:#e3efff}
+.aluno-botao:disabled{opacity:.45;cursor:not-allowed}
+.aluno-opcoes{display:grid;gap:12px;margin:20px 0;text-align:left}
+.aluno-opcoes button{border:2px solid #dbeafe;background:#fff;border-radius:16px;padding:16px;font-size:19px;font-weight:700;color:#102e5c;cursor:pointer;text-align:left}
+.aluno-opcoes button span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e3efff;margin-right:10px}
+.aluno-opcoes button.selecionada{border-color:#1677d2;background:#e3efff}
+.aluno-montadas{min-height:74px;border:2px dashed #93c5fd;background:#eef6ff;border-radius:16px;padding:14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0}
+.aluno-montadas button,.aluno-banco button{border:1px solid #bcd8f5;background:#fff;border-radius:12px;padding:12px 18px;font-size:20px;font-weight:900;color:#102e5c;cursor:pointer}
+.aluno-banco{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.aluno-feedback img{width:min(280px,80%);border-radius:22px}
+.aluno-feedback.erro{background:#fff1f2}
+.aluno-feedback.acerto{background:#ecfdf5}
+.aluno-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.aluno-stats span{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:14px 18px;font-weight:900}
+.aluno-pagina{max-width:760px;margin:0 auto}
+.aluno-perfil-raposa{width:min(300px,85%);border-radius:22px}
+.aluno-nota{color:#526b8c}
+@media(max-width:900px){.aluno-conteudo{grid-template-columns:1fr}.aluno-lateral{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:680px){
+  .aluno-layout{display:block;padding-bottom:78px}
+  .aluno-sidebar{position:fixed;inset:auto 0 0 0;width:auto;height:auto;z-index:20;padding:8px;border-right:0;border-top:1px solid #dbeafe}
+  .aluno-logo,.aluno-sidebar-raposa{display:none}
+  .aluno-sidebar nav{grid-template-columns:repeat(4,1fr)}
+  .aluno-sidebar nav button{text-align:center;padding:10px 4px;font-size:14px}
+  .aluno-main{padding:0 14px 24px}
+  .aluno-topo{margin:0 -14px 16px;padding:14px}
+  .aluno-banner{padding:20px}
+  .aluno-banner img{display:none}
+  .aluno-cartao,.aluno-feedback{padding:22px 16px}
+}
