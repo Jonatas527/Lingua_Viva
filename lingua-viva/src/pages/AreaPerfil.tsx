@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import logoRaposa from "../assets/images/logo_raposa.png";
-import { raposaMeninaFone } from "../assets/mascote";
 import "../styles/Aluno.css";
 
 type AlunoLista = { id: string; nome: string; criado_em: string };
@@ -37,7 +36,6 @@ export default function AreaPerfil({ perfil, nome }: { perfil: "Professor" | "Re
           <button type="button" onClick={voltarSite}>🌐 Voltar ao site</button>
           <button type="button" onClick={sair}>🚪 Sair</button>
         </nav>
-        <img className="aluno-sidebar-raposa" src={raposaMeninaFone} alt="Mascote raposa do LínguaViva acenando" />
       </aside>
       <main className="aluno-main">
         <header className="aluno-topo">

@@ -6,7 +6,6 @@
 .aluno-sidebar nav{display:grid;gap:8px}
 .aluno-sidebar nav button{border:0;background:transparent;color:#102e5c;text-align:left;font-size:17px;font-weight:700;padding:13px 16px;border-radius:14px;cursor:pointer}
 .aluno-sidebar nav button.ativo{background:#1677d2;color:#fff}
-.aluno-sidebar-raposa{margin-top:auto;width:118%;max-width:none;margin-left:-9%;margin-bottom:-14px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(16,46,92,.18))}
 .aluno-main{flex:1;min-width:0;padding:0 24px 32px}
 .aluno-topo{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#e3f0ff;margin:0 -24px 20px;padding:16px 24px}
 .aluno-topo h1{font-size:clamp(22px,3vw,32px);margin:0}
@@ -73,7 +72,7 @@
 @media(max-width:680px){
   .aluno-layout{display:block;padding-bottom:78px}
   .aluno-sidebar{position:fixed;inset:auto 0 0 0;width:auto;height:auto;z-index:20;padding:8px;border-right:0;border-top:1px solid #dbeafe}
-  .aluno-logo,.aluno-sidebar-raposa{display:none}
+  .aluno-logo{display:none}
   .aluno-sidebar nav{grid-template-columns:repeat(4,1fr)}
   .aluno-sidebar nav button{text-align:center;padding:10px 4px;font-size:14px}
   .aluno-main{padding:0 14px 24px}
@@ -82,9 +81,4 @@
   .aluno-banner>div{padding-bottom:20px}
   .aluno-banner img{width:min(175px,44%)}
   .aluno-cartao,.aluno-feedback{padding:22px 16px}
-}
-
-@media(prefers-reduced-motion:no-preference){
-  .aluno-banner img,.aluno-sidebar-raposa,.aluno-perfil-raposa{animation:aluno-flutua 3.2s ease-in-out infinite}
-  @keyframes aluno-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 }

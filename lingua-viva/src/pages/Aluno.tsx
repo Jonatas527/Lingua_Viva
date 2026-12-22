@@ -157,7 +157,6 @@ export default function Aluno({ nome }: { nome: string }) {
             </button>
           ))}
         </nav>
-        <img className="aluno-sidebar-raposa" src={raposaMenina} alt="Mascote raposa do LínguaViva acenando" />
       </aside>
 
       <main className="aluno-main">
