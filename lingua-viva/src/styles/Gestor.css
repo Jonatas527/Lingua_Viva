@@ -597,3 +597,8 @@
     font-size: 23px;
   }
 }
+
+.gestor-lista-usuarios { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.gestor-lista-usuarios li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; background: #fff; border: 1px solid #e5ebf2; border-radius: 12px; padding: 14px 16px; }
+.gestor-lista-usuarios span { color: #718198; }
+.gestor-lista-usuarios small { color: #9aa9bc; margin-left: auto; }

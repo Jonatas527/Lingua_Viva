@@ -1,5 +1,6 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
 import Sidebar from "../components/Sidebar";
 import GerenciamentoUsuarios from "../components/GerenciamentoUsuarios";
 import "../styles/Gestor.css";
@@ -11,9 +12,65 @@ type ItemMenu =
   | "Gestor"
   | "Configurações";
 
+
+type UsuarioPerfil = { id: string; nome: string; email: string | null; criado_em: string };
+
+function ListaPorPerfil({ tipo }: { tipo: "Professor" | "Responsável" }) {
+  const [usuarios, setUsuarios] = useState<UsuarioPerfil[]>([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
+  useEffect(() => {
+    let ativo = true;
+    supabase.from("profiles").select("id, nome, email, criado_em")
+      .eq("tipo_perfil", tipo).order("criado_em", { ascending: false })
+      .then(({ data, error }) => {
+        if (!ativo) return;
+        if (error) setErro("Não foi possível carregar. Tente de novo.");
+        else setUsuarios((data || []) as UsuarioPerfil[]);
+        setCarregando(false);
+      });
+    return () => { ativo = false; };
+  }, [tipo]);
+  return (
+    <section className="gestor-secao">
+      <div className="gestor-secao-cabecalho"><div>
+        <h2>{tipo === "Professor" ? "Professores" : "Responsáveis"}</h2>
+        <p>Usuários cadastrados com este perfil.</p>
+      </div></div>
+      {carregando ? <p>Carregando…</p> : erro ? <p>{erro}</p> :
+        usuarios.length === 0 ? <p>Nenhum {tipo.toLowerCase()} cadastrado ainda. Cadastre em Gestor → Gerenciamento de usuários.</p> : (
+        <ul className="gestor-lista-usuarios">
+          {usuarios.map((u) => (
+            <li key={u.id}><strong>{u.nome}</strong><span>{u.email || "sem e-mail"}</span>
+            <small>desde {new Date(u.criado_em).toLocaleDateString("pt-BR")}</small></li>
+          ))}
+        </ul>)}
+    </section>
+  );
+}
+
 function Gestor() {
   const [paginaAtiva, setPaginaAtiva] =
     useState<ItemMenu>("Visão geral");
+
+  const [contagens, setContagens] = useState({ alunos: 0, professores: 0, responsaveis: 0 });
+  useEffect(() => {
+    let ativo = true;
+    supabase.from("profiles").select("tipo_perfil").then(({ data, error }) => {
+      if (!ativo || error || !data) return;
+      setContagens({
+        alunos: data.filter((u) => u.tipo_perfil === "Aluno").length,
+        professores: data.filter((u) => u.tipo_perfil === "Professor").length,
+        responsaveis: data.filter((u) => u.tipo_perfil === "Responsável").length,
+      });
+    });
+    return () => { ativo = false; };
+  }, []);
+
+  async function sair() {
+    await supabase.auth.signOut();
+    voltarParaInicio();
+  }
 
   function voltarParaInicio() {
     window.dispatchEvent(
@@ -53,6 +110,10 @@ function Gestor() {
               onClick={voltarParaInicio}
             >
               ← Voltar ao site
+            </button>
+
+            <button type="button" className="gestor-voltar-site" onClick={sair}>
+              Sair
             </button>
 
             <button
@@ -97,7 +158,7 @@ function Gestor() {
                   <span>Total de alunos</span>
                   <div className="gestor-card-icone azul">♙</div>
                 </div>
-                <strong>0</strong>
+                <strong>{contagens.alunos}</strong>
                 <small>Alunos cadastrados</small>
               </article>
 
@@ -106,8 +167,8 @@ function Gestor() {
                   <span>Alunos ativos</span>
                   <div className="gestor-card-icone verde">✓</div>
                 </div>
-                <strong>0</strong>
-                <small>Contas ativas</small>
+                <strong>{contagens.alunos}</strong>
+                <small>Alunos cadastrados</small>
               </article>
 
               <article className="gestor-card-indicador">
@@ -115,7 +176,7 @@ function Gestor() {
                   <span>Professores</span>
                   <div className="gestor-card-icone roxo">♧</div>
                 </div>
-                <strong>0</strong>
+                <strong>{contagens.professores}</strong>
                 <small>Professores cadastrados</small>
               </article>
 
@@ -124,7 +185,7 @@ function Gestor() {
                   <span>Responsáveis</span>
                   <div className="gestor-card-icone laranja">♡</div>
                 </div>
-                <strong>0</strong>
+                <strong>{contagens.responsaveis}</strong>
                 <small>Responsáveis cadastrados</small>
               </article>
             </section>
@@ -191,12 +252,12 @@ function Gestor() {
               </div>
             </section>
           </>
+        ) : paginaAtiva === "Professor" || paginaAtiva === "Responsável" ? (
+          <ListaPorPerfil tipo={paginaAtiva} />
         ) : (
-          <section className="gestor-secao gestor-atividade">
-            <h2>{paginaAtiva}</h2>
-            <p>
-              Esta área será desenvolvida nas próximas etapas.
-            </p>
+          <section className="gestor-secao">
+            <h2>Configurações</h2>
+            <p>Por enquanto, o cadastro e a edição de usuários ficam em Gestor → Gerenciamento de usuários. Novas opções entram aqui conforme o app de atividades for ligado.</p>
           </section>
         )}
       </main>
