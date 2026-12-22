@@ -257,7 +257,13 @@ function Gestor() {
         ) : (
           <section className="gestor-secao">
             <h2>Configurações</h2>
-            <p>Por enquanto, o cadastro e a edição de usuários ficam em Gestor → Gerenciamento de usuários. Novas opções entram aqui conforme o app de atividades for ligado.</p>
+            <p><strong>Site ao vivo:</strong> lingua-viva-jj.vercel.app</p>
+            <p><strong>Usuários:</strong> cadastro e edição em Gestor → Gerenciamento de usuários.</p>
+            <p><strong>Atividades e progresso:</strong> as áreas Letras, Sons, Palavras, Sílabas e Fonética já funcionam na área do aluno. Salvar o progresso na conta depende de aprovar e rodar o SQL em supabase/schema-atividades.sql no Supabase.</p>
+            <p><strong>Senha:</strong> para trocar, saia e use “Esqueceu a senha?” na tela de login do Gestor.</p>
+            <button type="button" className="gestor-voltar-site" onClick={() => setPaginaAtiva("Gestor")}>
+              Abrir Gerenciamento de usuários
+            </button>
           </section>
         )}
       </main>

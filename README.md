@@ -6,6 +6,12 @@ Site de conscientização e plataforma de atividades para ajudar a comunicação
 
 Site ao vivo: https://lingua-viva-jj.vercel.app
 
+## Prévia
+
+![Raposa do LínguaViva aprendendo com uma menina](lingua-viva/src/assets/images/raposa_menina.jpg)
+
+A área do aluno tem painel infantil com as áreas **Letras, Sons, Palavras, Sílabas e Fonética**, atividades jogáveis com lição, quiz, montar palavra/frase, acerto, erro, XP e progresso. Gestor, Professor e Responsável têm áreas próprias depois do login.
+
 ## Stack
 
 - React + TypeScript + Vite
@@ -28,7 +34,7 @@ Crie um arquivo `.env` em `lingua-viva/` com a URL e a chave pública (anon/publ
 
 ## Estrutura
 
-- `lingua-viva/src/pages/` — Home, Sobre, Contato, Login, Área do Responsável, Atividades, Gestor, Gerenciamento de Usuários
+- `lingua-viva/src/pages/` — Home, Sobre, Contato, Login, Aluno (atividades), Professor/Responsável, Gestor, recuperação de senha
 - `lingua-viva/src/components/` — Header, Footer, Hero e seções da home
 - `lingua-viva/src/lib/supabase.ts` — cliente do Supabase
 - `lingua-viva/src/styles/` — CSS por página/seção

@@ -1,0 +1,7 @@
+
+/* Acessibilidade */
+:focus-visible { outline: 3px solid #ff8a00; outline-offset: 2px; }
+button, a, input, select, textarea { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

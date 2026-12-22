@@ -8,6 +8,8 @@ import Contato from "./pages/Contato";
 import Login from "./pages/Login";
 import Gestor from "./pages/Gestor";
 import Aluno from "./pages/Aluno";
+import AreaPerfil from "./pages/AreaPerfil";
+import RecuperarSenha from "./pages/RecuperarSenha";
 import { supabase } from "./lib/supabase";
 
 export type Perfil =
@@ -45,6 +47,11 @@ function App() {
     useState(false);
 
   const [nomeAluno, setNomeAluno] = useState("");
+  const [areaPerfil, setAreaPerfil] = useState<"Professor" | "Responsável" | null>(null);
+  const [nomeArea, setNomeArea] = useState("");
+  const [recuperandoSenha, setRecuperandoSenha] = useState(
+    () => window.location.hash.includes("type=recovery")
+  );
 
   const [mostrarSite, setMostrarSite] = useState(
     () => ["inicio", "sobre", "contato"].includes(
@@ -76,6 +83,13 @@ function App() {
 
       if (perfil === "Gestor") {
         setGestorAutenticado(true);
+        setMostrarSite(false);
+        setPerfilSelecionado(null);
+      }
+
+      if (perfil === "Professor" || perfil === "Responsável") {
+        setNomeArea(eventoPersonalizado.detail?.nome ?? "");
+        setAreaPerfil(perfil);
         setMostrarSite(false);
         setPerfilSelecionado(null);
       }
@@ -124,13 +138,23 @@ function App() {
         setNomeAluno(perfil.nome ?? "");
         setAlunoAutenticado(true);
       }
+
+      if (!error && (perfil?.tipo_perfil === "Professor" || perfil?.tipo_perfil === "Responsável")) {
+        setNomeArea(perfil.nome ?? "");
+        setAreaPerfil(perfil.tipo_perfil);
+      }
     };
 
     const acompanharSessao = supabase.auth.onAuthStateChange(
-      (_evento, sessao) => {
+      (evento, sessao) => {
+        if (evento === "PASSWORD_RECOVERY") {
+          setRecuperandoSenha(true);
+          return;
+        }
         if (!sessao) {
           setGestorAutenticado(false);
           setAlunoAutenticado(false);
+          setAreaPerfil(null);
           setMostrarSite(true);
           return;
         }
@@ -206,12 +230,29 @@ function App() {
     });
   };
 
+  if (recuperandoSenha) {
+    return (
+      <RecuperarSenha
+        onConcluir={() => {
+          setRecuperandoSenha(false);
+          window.location.hash = "inicio";
+          setMostrarSite(true);
+          setPagina("inicio");
+        }}
+      />
+    );
+  }
+
   if (gestorAutenticado && !mostrarSite) {
     return <Gestor />;
   }
 
   if (alunoAutenticado && !mostrarSite) {
     return <Aluno nome={nomeAluno} />;
+  }
+
+  if (areaPerfil && !mostrarSite) {
+    return <AreaPerfil perfil={areaPerfil} nome={nomeArea} />;
   }
 
   if (perfilSelecionado) {

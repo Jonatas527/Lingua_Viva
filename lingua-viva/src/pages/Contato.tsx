@@ -45,8 +45,8 @@ function Contato({ onNavigate }: ContatoProps) {
 
     try {
       await emailjs.send(
-        "service_tojw89o",
-        "template_0gqvynb",
+        import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_tojw89o",
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_0gqvynb",
         {
           nome: formulario.nome,
           email: formulario.email,
@@ -54,7 +54,7 @@ function Contato({ onNavigate }: ContatoProps) {
           assunto: formulario.assunto,
           mensagem: formulario.mensagem,
         },
-        "YuJdCcgbSPhNZdo_4"
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "YuJdCcgbSPhNZdo_4"
       );
 
       setMensagemEnviada(true);
@@ -233,7 +233,10 @@ function Contato({ onNavigate }: ContatoProps) {
                 role="alert"
                 style={{ color: "#c62828", marginTop: "12px" }}
               >
-                Não foi possível enviar sua mensagem. Tente novamente.
+                Não foi possível enviar pelo formulário.{" "}
+                <a href={`mailto:jonatassilvasiqueira663@gmail.com?subject=${encodeURIComponent(formulario.assunto || "Contato LínguaViva")}&body=${encodeURIComponent(formulario.mensagem)}`}>
+                  Enviar pelo seu e-mail
+                </a>
               </p>
             )}
 
