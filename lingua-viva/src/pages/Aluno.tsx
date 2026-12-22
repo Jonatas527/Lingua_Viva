@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 import logoRaposa from "../assets/images/logo_raposa.png";
-import { raposaMeninaFone as raposaMenina, raposaAcerto, raposaErro } from "../assets/mascote";
+import { raposaNeutra as raposaMenina, raposaAcerto, raposaErro, raposaPensando } from "../assets/mascote";
 import "../styles/Aluno.css";
 
 type AreaId = "letras" | "sons" | "palavras" | "silabas" | "fonetica";
@@ -157,7 +157,7 @@ export default function Aluno({ nome }: { nome: string }) {
             </button>
           ))}
         </nav>
-        <img className="aluno-sidebar-raposa" src={raposaMenina} alt="Raposa do LínguaViva com uma menina de fone" />
+        <img className="aluno-sidebar-raposa" src={raposaMenina} alt="Mascote raposa do LínguaViva acenando" />
       </aside>
 
       <main className="aluno-main">
@@ -208,6 +208,7 @@ export default function Aluno({ nome }: { nome: string }) {
               </div>
             ) : etapa === 1 ? (
               <div className="aluno-cartao">
+                <img className="aluno-pensando" src={raposaPensando} alt="Raposa pensando" />
                 <span className="aluno-etiqueta">RESPONDA</span>
                 <h2>{trilha.pergunta}</h2>
                 <div className="aluno-opcoes">
@@ -221,6 +222,7 @@ export default function Aluno({ nome }: { nome: string }) {
               </div>
             ) : etapa === 2 ? (
               <div className="aluno-cartao">
+                <img className="aluno-pensando" src={raposaPensando} alt="Raposa pensando" />
                 <span className="aluno-etiqueta">MONTE</span>
                 <h2>{trilha.montarInstrucao}</h2>
                 <div className="aluno-montadas" aria-live="polite">
@@ -266,7 +268,7 @@ export default function Aluno({ nome }: { nome: string }) {
           </section>
         ) : aba === "perfil" ? (
           <section className="aluno-cartao aluno-pagina">
-            <img className="aluno-perfil-raposa" src={raposaMenina} alt="Raposa do LínguaViva com uma menina de fone" />
+            <img className="aluno-perfil-raposa" src={raposaMenina} alt="Mascote raposa do LínguaViva acenando" />
             <h2>{nome}</h2>
             <p>Aluno do LínguaViva · ⭐ {progresso.xp} XP</p>
             <div className="aluno-botoes">
@@ -284,7 +286,7 @@ export default function Aluno({ nome }: { nome: string }) {
                     ▶ Continuar aprendendo
                   </button>
                 </div>
-                <img src={raposaMenina} alt="Raposa do LínguaViva aprendendo com uma menina" />
+                <img src={raposaMenina} alt="Mascote raposa do LínguaViva acenando" />
               </section>
               {areas}
             </div>

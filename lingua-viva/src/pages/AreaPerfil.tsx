@@ -37,7 +37,7 @@ export default function AreaPerfil({ perfil, nome }: { perfil: "Professor" | "Re
           <button type="button" onClick={voltarSite}>🌐 Voltar ao site</button>
           <button type="button" onClick={sair}>🚪 Sair</button>
         </nav>
-        <img className="aluno-sidebar-raposa" src={raposaMeninaFone} alt="Raposa do LínguaViva com uma menina de fone" />
+        <img className="aluno-sidebar-raposa" src={raposaMeninaFone} alt="Mascote raposa do LínguaViva acenando" />
       </aside>
       <main className="aluno-main">
         <header className="aluno-topo">
