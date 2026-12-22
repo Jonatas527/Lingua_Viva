@@ -134,3 +134,81 @@
   .aluno-rodape-divisor{width:auto;height:1px}
   .aluno-cartao,.aluno-feedback{padding:22px 16px}
 }
+
+/* Aba Perfil (referência aprovada) */
+.perfil{position:relative;max-width:1180px;margin:0 auto;display:grid;gap:20px;padding-bottom:70px}
+.perfil-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:linear-gradient(180deg,#e8f4ff,#f2f9ff);border-radius:28px;padding:24px 30px 18px}
+.perfil-saudacao h1{margin:0;font-size:clamp(30px,3.6vw,42px);color:#0b2f5e;font-weight:900}
+.perfil-saudacao p{margin:6px 0 0;font-size:18px;color:#164a7d;font-weight:600}
+.perfil-topo-acoes{display:flex;align-items:center;gap:14px}
+.perfil-xp{display:inline-flex;align-items:center;gap:8px;background:#fff8e6;border:1px solid #ffe3a3;color:#0b2f5e;font-weight:900;font-size:18px;border-radius:999px;padding:10px 20px}
+.perfil-xp svg{width:24px;height:24px}
+.perfil-avatar-mini{width:52px;height:52px;border-radius:50%;border:3px solid #7cc4ff;background:#e3f0ff;color:#0d56b8;font-size:22px;font-weight:900;display:grid;place-items:center;overflow:hidden}
+.perfil-avatar-mini img{width:100%;height:100%;object-fit:cover}
+.perfil-grade{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:stretch}
+.perfil-card{background:#fff;border:1px solid #e1eefb;border-radius:28px;padding:26px 30px;box-shadow:0 10px 28px rgba(16,46,92,.07)}
+.perfil-card h2{margin:0 0 20px;font-size:23px;color:#0b2f5e;display:flex;align-items:center;gap:10px}
+.perfil-icone-titulo{display:inline-flex;width:27px;height:27px;color:#1677d2}
+.perfil-icone-titulo svg{width:100%;height:100%}
+.perfil-icone-titulo.trofeu{color:#f5a400}
+.perfil-identidade{display:flex;flex-direction:column;align-items:center;text-align:center}
+.perfil-avatar-grande{position:relative;width:176px;height:176px;border-radius:50%;border:7px solid #38a3e8;background:#e3f0ff;color:#0d56b8;font-size:74px;font-weight:900;display:grid;place-items:center}
+.perfil-avatar-grande>img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.perfil-camera{position:absolute;right:2px;bottom:8px;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #bcd8f5;color:#1677d2;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(16,46,92,.16)}
+.perfil-camera svg{width:25px;height:25px}
+.perfil-camera input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.perfil-identidade h2{margin:18px 0 8px;font-size:30px;justify-content:center}
+.perfil-selo{display:inline-flex;align-items:center;gap:7px;background:#eef6ff;color:#164a7d;font-weight:800;font-size:15.5px;border-radius:999px;padding:6px 16px}
+.perfil-selo svg{width:22px;height:22px}
+.perfil-incrivel{margin:20px 0 0;align-self:stretch;background:#e8f4ff;color:#0d56b8;font-weight:800;font-size:17.5px;border-radius:16px;padding:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.perfil-incrivel svg{width:22px;height:22px}
+.perfil-dados{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+.perfil-lista-dados{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.perfil-lista-dados li{display:flex;align-items:center;gap:16px;min-width:0}
+.perfil-dado-icone{display:inline-flex;width:30px;height:30px;color:#1677d2;flex:0 0 30px}
+.perfil-dado-icone svg{width:100%;height:100%}
+.perfil-lista-dados span{display:block;color:#164a7d;font-size:16px;font-weight:600}
+.perfil-lista-dados strong{display:block;color:#0b2f5e;font-size:18px;margin-top:2px;overflow-wrap:anywhere}
+.perfil-progresso{border-left:1px solid #e1eefb;padding-left:34px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.perfil-progresso h2{justify-content:center}
+.perfil-progresso p{margin:18px 0 0;font-size:16.5px;line-height:1.45;color:#164a7d;font-weight:600}
+.perfil-config-linha{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:15px 2px;border:0;border-top:1px solid #eef4fb;background:transparent;color:#0b2f5e;font:inherit;font-size:17.5px;font-weight:700;text-align:left;box-sizing:border-box}
+.perfil-config-linha:first-of-type{border-top:0}
+button.perfil-config-linha{cursor:pointer}
+.perfil-config-rotulo{display:inline-flex;align-items:center;gap:14px}
+.perfil-config-rotulo svg{width:25px;height:25px;color:#1677d2;flex:0 0 25px}
+.perfil-config-valor{display:inline-flex;align-items:center;gap:7px;color:#164a7d}
+.perfil-config-valor svg{width:24px;height:24px}
+.perfil-config-nota{margin:0 0 14px 39px;color:#526b8c;font-size:15.5px;line-height:1.5}
+.perfil-toggle{width:58px;height:32px;border-radius:999px;border:0;background:#cbd5e1;cursor:pointer;padding:4px;flex:0 0 58px;box-sizing:border-box}
+.perfil-toggle span{display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(16,46,92,.25)}
+.perfil-toggle.ligado{background:#1677d2}
+.perfil-toggle.ligado span{margin-left:auto}
+.perfil-conquistas-cabecalho{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.perfil-medalhas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+.perfil-medalha{display:grid;justify-items:center;gap:8px;text-align:center;color:#0b2f5e;font-weight:800;font-size:16.5px;line-height:1.3}
+.perfil-medalha-circulo{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.perfil-medalha-circulo svg{width:46px;height:46px}
+.perfil-medalha-circulo.dourada{background:radial-gradient(circle at 35% 30%,#ffd54d,#ffb020 65%,#f59e0b)}
+.perfil-medalha-circulo.verde{background:radial-gradient(circle at 35% 30%,#34d399,#10b981 65%,#059669)}
+.perfil-medalha-circulo.roxa{background:radial-gradient(circle at 35% 30%,#c084fc,#a855f7 65%,#9333ea)}
+.perfil-medalha-circulo.cinza{background:radial-gradient(circle at 35% 30%,#cbd5e1,#94a3b8 65%,#7c8da6)}
+.perfil-medalha.bloqueada{color:#64748b}
+.perfil-medalha.bloqueada .perfil-medalha-circulo{background:radial-gradient(circle at 35% 30%,#dbe4f0,#a8bdd4 65%,#8aa3bf)}
+.perfil-medalha-status{font-size:13.5px;font-weight:700;color:#7c93b2}
+.perfil-voltar{justify-self:start;display:inline-flex;align-items:center;gap:12px;border:1px solid #bcd8f5;background:#e8f4ff;color:#0d56b8;border-radius:16px;padding:15px 28px;font:inherit;font-size:17.5px;font-weight:900;cursor:pointer}
+.perfil-mascote{position:absolute;right:-6px;bottom:-16px;width:210px;max-width:38vw;pointer-events:none;filter:drop-shadow(0 12px 16px rgba(16,46,92,.18))}
+@media(max-width:1080px){
+  .perfil-grade{grid-template-columns:1fr}
+  .perfil-identidade{padding-bottom:30px}
+}
+@media(max-width:680px){
+  .perfil{padding-bottom:96px}
+  .perfil-topo{padding:20px;flex-wrap:wrap}
+  .perfil-card{padding:22px 20px;border-radius:24px}
+  .perfil-dados{grid-template-columns:1fr;gap:26px}
+  .perfil-progresso{border-left:0;border-top:1px solid #e1eefb;padding:24px 0 0}
+  .perfil-medalhas{grid-template-columns:repeat(2,1fr);gap:22px 10px}
+  .perfil-mascote{width:150px;right:0;bottom:-8px}
+  .perfil-avatar-grande{width:150px;height:150px}
+}

@@ -19,6 +19,19 @@ const IconeBalao = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const IconeChama = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.8 3.2-.6 5-2 6.6C8.7 10.6 7.5 12 7.5 14a4.7 4.7 0 0 0 9.4 0c0-1.5-.7-2.8-1.5-4-.3 1-.9 1.7-1.8 2.1.4-3.2-.3-6.7-1.6-9.6Z" fill="#ff7a00" /><path d="M12 21.5a2.9 2.9 0 0 1-2.9-2.9c0-1.9 1.6-3 2.9-4.6 1.3 1.6 2.9 2.7 2.9 4.6A2.9 2.9 0 0 1 12 21.5Z" fill="#ffb020" /></svg>);
 const IconeMedalha = ({ cor }: { cor: string }) => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13.5 6 21l3-1.6L12 21l3-1.6L18 21l-2.5-7.5" fill="none" stroke={cor} strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="9" r="6" fill={cor} /><path d="m12 5.8 1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2-1.6-1.6 2.2-.3 1-2Z" fill="#fff" /></svg>);
 
+const IconeEstrelaCheia = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" fill="#ffb020" stroke="#f59e0b" strokeWidth="1.4" strokeLinejoin="round" /></svg>);
+const IconeEmail = () => (<svg {...svgProps}><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg>);
+const IconeCalendario = () => (<svg {...svgProps}><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>);
+const IconeCamera = () => (<svg {...svgProps}><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" /><circle cx="12" cy="14" r="3.6" /></svg>);
+const IconeEngrenagem = () => (<svg {...svgProps}><circle cx="12" cy="12" r="3.2" /><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" /></svg>);
+const IconeSino = () => (<svg {...svgProps}><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15L6 16Z" /><path d="M10 21a2.2 2.2 0 0 0 4 0" /></svg>);
+const IconePaleta = () => (<svg {...svgProps}><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.6-1.6-.6-2.5c0-1 .8-1.5 2-1.5H17a4.5 4.5 0 0 0 4.5-4.5C21.5 6.4 17.2 3 12 3Z" /><circle cx="7.5" cy="10" r="1.1" fill="currentColor" /><circle cx="11" cy="6.8" r="1.1" fill="currentColor" /><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" /></svg>);
+const IconeEscudo = () => (<svg {...svgProps}><path d="M12 3 5 5.5v5c0 4.8 3 8.4 7 10 4-1.6 7-5.2 7-10v-5L12 3Z" /><path d="m9 11.5 2.2 2.2L15.5 9" /></svg>);
+const IconeAjuda = () => (<svg {...svgProps}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14" /><circle cx="12" cy="17.2" r=".6" fill="currentColor" /></svg>);
+const IconeCadeado = () => (<svg {...svgProps}><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /><circle cx="12" cy="15.2" r="1.4" fill="currentColor" /></svg>);
+const IconeFormatura = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 9 12 14l9.5-5L12 4Z" fill="#0b2f5e" /><path d="M6.5 11.2V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.8l-5.5 2.9-5.5-2.9Z" fill="#1677d2" /><path d="M21.5 9v5" stroke="#ff8a00" strokeWidth="2" strokeLinecap="round" /></svg>);
+const IconeSol = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#ffb020" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" /></svg>);
+
 type Trilha = {
   id: AreaId;
   nome: string;
@@ -90,6 +103,61 @@ export default function Aluno({ nome }: { nome: string }) {
   const [feedback, setFeedback] = useState<"acerto" | "erro" | null>(null);
   const [vidas, setVidas] = useState(5);
   const [progresso, setProgresso] = useState<ProgressoLocal>(lerProgresso);
+  const [email, setEmail] = useState("");
+  const [dataNascimento, setDataNascimento] = useState("");
+  const [foto, setFoto] = useState<string>(() => { try { return window.localStorage.getItem("linguaviva-aluno-foto") ?? ""; } catch { return ""; } });
+  const [notificacoes, setNotificacoes] = useState<boolean>(() => { try { return window.localStorage.getItem("linguaviva-aluno-notificacoes") !== "off"; } catch { return true; } });
+  const [configAberta, setConfigAberta] = useState<string | null>(null);
+
+  useEffect(() => {
+    let ativo = true;
+    supabase.auth.getUser().then(async ({ data }) => {
+      if (!ativo || !data.user) return;
+      setEmail(data.user.email ?? "");
+      const meta = data.user.user_metadata ?? {};
+      const nasc = meta.data_nascimento ?? meta.nascimento ?? meta.birthdate ?? meta.dataNascimento;
+      if (typeof nasc === "string" && nasc) { setDataNascimento(nasc); return; }
+      const { data: perfil } = await supabase.from("profiles").select("email, data_nascimento").eq("id", data.user.id).maybeSingle();
+      if (!ativo || !perfil) return;
+      const p = perfil as { email?: string | null; data_nascimento?: string | null };
+      if (p.email) setEmail(p.email);
+      if (p.data_nascimento) setDataNascimento(p.data_nascimento);
+    }).catch(() => { /* e-mail é opcional na tela */ });
+    return () => { ativo = false; };
+  }, []);
+
+  const trocarFoto = (arquivo: File | undefined) => {
+    if (!arquivo) return;
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      const lado = Math.min(img.width, img.height);
+      const canvas = document.createElement("canvas");
+      canvas.width = 320; canvas.height = 320;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, 320, 320);
+        const dados = canvas.toDataURL("image/jpeg", 0.85);
+        setFoto(dados);
+        try { window.localStorage.setItem("linguaviva-aluno-foto", dados); } catch { /* foto fica só nesta sessão */ }
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  };
+
+  const alternarNotificacoes = () => {
+    setNotificacoes((v) => {
+      try { window.localStorage.setItem("linguaviva-aluno-notificacoes", v ? "off" : "on"); } catch { /* idem */ }
+      return !v;
+    });
+  };
+
+  const nascimentoFormatado = (() => {
+    if (!dataNascimento) return "";
+    const d = new Date(`${dataNascimento.slice(0, 10)}T00:00:00`);
+    return Number.isNaN(d.getTime()) ? dataNascimento : d.toLocaleDateString("pt-BR");
+  })();
 
   useEffect(() => {
     try { window.localStorage.setItem("linguaviva-aluno-progresso", JSON.stringify(progresso)); } catch { /* idem */ }
@@ -314,15 +382,116 @@ export default function Aluno({ nome }: { nome: string }) {
             <button type="button" className="aluno-botao principal" onClick={() => setAba("aprender")}>Continuar aprendendo</button>
           </section>
         ) : aba === "perfil" ? (
-          <section className="aluno-cartao aluno-pagina">
-            <img className="aluno-perfil-raposa" src={raposaMenina} alt="Mascote raposa do LínguaViva acenando" />
-            <h2>{nome}</h2>
-            <p>Aluno do LínguaViva · ⭐ {progresso.xp} XP</p>
-            <div className="aluno-botoes">
-              <button type="button" className="aluno-botao" onClick={voltarSite}>Voltar ao site</button>
-              <button type="button" className="aluno-botao principal" onClick={sair}>Sair</button>
+          <div className="perfil">
+            <div className="perfil-topo">
+              <div className="perfil-saudacao">
+                <h1><span aria-hidden="true">👋</span> Olá, {primeiroNome}!</h1>
+                <p>Aqui estão as suas informações:</p>
+              </div>
+              <div className="perfil-topo-acoes">
+                <span className="perfil-xp"><IconeEstrelaCheia /> {progresso.xp} XP</span>
+                <span className="perfil-avatar-mini" aria-hidden="true">
+                  {foto ? <img src={foto} alt="" /> : primeiroNome.charAt(0).toUpperCase()}
+                </span>
+              </div>
             </div>
-          </section>
+
+            <div className="perfil-grade">
+              <section className="perfil-card perfil-identidade" aria-label="Sua foto e nome">
+                <div className="perfil-avatar-grande">
+                  {foto ? <img src={foto} alt={`Foto de ${primeiroNome}`} /> : <span aria-hidden="true">{primeiroNome.charAt(0).toUpperCase()}</span>}
+                  <label className="perfil-camera" aria-label="Trocar foto do perfil" title="Trocar foto">
+                    <IconeCamera />
+                    <input type="file" accept="image/*" onChange={(e) => trocarFoto(e.target.files?.[0])} />
+                  </label>
+                </div>
+                <h2>{nome || primeiroNome}</h2>
+                <span className="perfil-selo"><IconeFormatura /> Aluno</span>
+                <p className="perfil-incrivel">Você é incrível! <IconeEstrelaCheia /></p>
+              </section>
+
+              <section className="perfil-card perfil-dados" aria-label="Meus dados e meu progresso">
+                <div className="perfil-dados-coluna">
+                  <h2><span className="perfil-icone-titulo"><IconePessoa /></span> Meus Dados</h2>
+                  <ul className="perfil-lista-dados">
+                    {email && (
+                      <li><span className="perfil-dado-icone"><IconeEmail /></span><div><span>Email</span><strong>{email}</strong></div></li>
+                    )}
+                    {nascimentoFormatado && (
+                      <li><span className="perfil-dado-icone"><IconeCalendario /></span><div><span>Data de nascimento</span><strong>{nascimentoFormatado}</strong></div></li>
+                    )}
+                    <li><span className="perfil-dado-icone estrela"><IconeEstrelaCheia /></span><div><span>Pontos acumulados</span><strong>{progresso.xp} XP</strong></div></li>
+                  </ul>
+                </div>
+                <div className="perfil-progresso">
+                  <h2>Meu Progresso</h2>
+                  <div className="aluno-anel" role="progressbar" aria-valuenow={percentual} aria-valuemin={0} aria-valuemax={100} aria-label={`${percentual}% das atividades concluídas`} style={{ background: `conic-gradient(#22c55e ${percentual}%, #dbeafe ${percentual}%)` }}>
+                    <span>{percentual}%</span>
+                  </div>
+                  <p>Você já completou<br />{percentual}% das atividades!</p>
+                </div>
+              </section>
+
+              <section className="perfil-card perfil-config" aria-label="Configurações">
+                <h2><span className="perfil-icone-titulo"><IconeEngrenagem /></span> Configurações</h2>
+                <div className="perfil-config-linha">
+                  <span className="perfil-config-rotulo"><IconeSino /> Notificações</span>
+                  <button type="button" role="switch" aria-checked={notificacoes} aria-label="Notificações" className={`perfil-toggle${notificacoes ? " ligado" : ""}`} onClick={alternarNotificacoes}>
+                    <span />
+                  </button>
+                </div>
+                <button type="button" className="perfil-config-linha botao" aria-expanded={configAberta === "tema"} onClick={() => setConfigAberta(configAberta === "tema" ? null : "tema")}>
+                  <span className="perfil-config-rotulo"><IconePaleta /> Tema da plataforma</span>
+                  <span className="perfil-config-valor"><IconeSol /> Claro <span aria-hidden="true">⌄</span></span>
+                </button>
+                {configAberta === "tema" && <p className="perfil-config-nota">Por enquanto o LínguaViva tem só o tema claro.</p>}
+                <button type="button" className="perfil-config-linha botao" aria-expanded={configAberta === "privacidade"} onClick={() => setConfigAberta(configAberta === "privacidade" ? null : "privacidade")}>
+                  <span className="perfil-config-rotulo"><IconeEscudo /> Privacidade e segurança</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+                {configAberta === "privacidade" && (
+                  <p className="perfil-config-nota">Seu progresso, sua foto e a escolha de notificações ficam salvos neste aparelho. Seu nome e e-mail vêm da sua conta. Para sair da conta, use o botão Sair no menu.</p>
+                )}
+                <button type="button" className="perfil-config-linha botao" aria-expanded={configAberta === "ajuda"} onClick={() => setConfigAberta(configAberta === "ajuda" ? null : "ajuda")}>
+                  <span className="perfil-config-rotulo"><IconeAjuda /> Ajuda e suporte</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+                {configAberta === "ajuda" && (
+                  <p className="perfil-config-nota">Precisa de ajuda? Chame seu professor ou responsável, ou fale com a gente pela página de contato do site.</p>
+                )}
+              </section>
+
+              <section className="perfil-card perfil-conquistas" aria-label="Minhas conquistas">
+                <div className="perfil-conquistas-cabecalho">
+                  <h2><span className="perfil-icone-titulo trofeu"><IconeTrofeu /></span> Minhas Conquistas</h2>
+                  <button type="button" className="aluno-ver-todas" onClick={() => setAba("progresso")}>Ver todas <span aria-hidden="true">→</span></button>
+                </div>
+                <div className="perfil-medalhas">
+                  {[
+                    { nome: "Primeira atividade", feita: progresso.concluidas.length >= 1, cor: "dourada", icone: <IconeEstrelaCheia /> },
+                    { nome: "Leitor curioso", feita: progresso.concluidas.length >= 3, cor: "verde", icone: <IconeLivro /> },
+                    { nome: "Explorador de palavras", feita: progresso.concluidas.includes("palavras"), cor: "roxa", icone: <IconeTrofeu /> },
+                  ].map((c) => (
+                    <div key={c.nome} className={`perfil-medalha${c.feita ? "" : " bloqueada"}`}>
+                      <span className={`perfil-medalha-circulo ${c.cor}`} aria-hidden="true">{c.feita ? c.icone : <IconeCadeado />}</span>
+                      <span>{c.nome}</span>
+                      <span className="perfil-medalha-status">{c.feita ? "Conquistada" : "Ainda não"}</span>
+                    </div>
+                  ))}
+                  <div className="perfil-medalha bloqueada">
+                    <span className="perfil-medalha-circulo cinza" aria-hidden="true"><IconeCadeado /></span>
+                    <span>Em breve...</span>
+                    <span className="perfil-medalha-status">Nova conquista</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <button type="button" className="perfil-voltar" onClick={() => setAba("inicio")}>
+              <span aria-hidden="true">←</span> Voltar ao início
+            </button>
+            <img className="perfil-mascote" src={raposaMenina} alt="" aria-hidden="true" />
+          </div>
         ) : (
           aba === "aprender" ? (
             <div className="aluno-aprender">
