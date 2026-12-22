@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "../lib/supabase";
 import logoRaposa from "../assets/images/logo_raposa.png";
 import { raposaNeutra as raposaMenina, raposaAcerto, raposaErro, raposaPensando } from "../assets/mascote";
@@ -6,6 +6,18 @@ import "../styles/Aluno.css";
 
 type AreaId = "letras" | "sons" | "palavras" | "silabas" | "fonetica";
 type Aba = "inicio" | "aprender" | "progresso" | "perfil";
+
+/* Ícones simples em SVG (sem emojis na tela inicial) */
+const svgProps = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const IconeCasa = () => (<svg {...svgProps}><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M9.5 21v-6h5v6" /></svg>);
+const IconeLivro = () => (<svg {...svgProps}><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z" /><path d="M12 6v14" /></svg>);
+const IconeTrofeu = () => (<svg {...svgProps}><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4" /></svg>);
+const IconePessoa = () => (<svg {...svgProps}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" /></svg>);
+const IconeCoracao = () => (<svg {...svgProps}><path d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 6.2-8.5 11.2-8.5 11.2Z" /></svg>);
+const IconeSom = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="#1677d2" /><path d="M16 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="#ff8a00" strokeWidth="2" strokeLinecap="round" /></svg>);
+const IconeBalao = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.6 1.5 4.9 3.9 6.4L5 21l4.2-2c.9.2 1.8.3 2.8.3 5.5 0 10-3.6 10-8.2S17.5 3 12 3Z" fill="#1677d2" /><circle cx="8" cy="11" r="1.4" fill="#fff" /><circle cx="12" cy="11" r="1.4" fill="#fff" /><circle cx="16" cy="11" r="1.4" fill="#fff" /></svg>);
+const IconeChama = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.8 3.2-.6 5-2 6.6C8.7 10.6 7.5 12 7.5 14a4.7 4.7 0 0 0 9.4 0c0-1.5-.7-2.8-1.5-4-.3 1-.9 1.7-1.8 2.1.4-3.2-.3-6.7-1.6-9.6Z" fill="#ff7a00" /><path d="M12 21.5a2.9 2.9 0 0 1-2.9-2.9c0-1.9 1.6-3 2.9-4.6 1.3 1.6 2.9 2.7 2.9 4.6A2.9 2.9 0 0 1 12 21.5Z" fill="#ffb020" /></svg>);
+const IconeMedalha = ({ cor }: { cor: string }) => (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13.5 6 21l3-1.6L12 21l3-1.6L18 21l-2.5-7.5" fill="none" stroke={cor} strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="9" r="6" fill={cor} /><path d="m12 5.8 1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2-1.6-1.6 2.2-.3 1-2Z" fill="#fff" /></svg>);
 
 type Trilha = {
   id: AreaId;
@@ -126,19 +138,55 @@ export default function Aluno({ nome }: { nome: string }) {
   const sair = async () => { await supabase.auth.signOut(); };
   const voltarSite = () => window.dispatchEvent(new CustomEvent("linguaviva:voltar-site"));
 
+  const iconeArea = (id: AreaId) => {
+    if (id === "letras") return <span className="aluno-abc" aria-hidden="true">A<span>B</span>C</span>;
+    if (id === "sons") return <IconeSom />;
+    if (id === "palavras") return <span className="aluno-icone-livro"><IconeLivro /></span>;
+    if (id === "silabas") return (<span className="aluno-silabas" aria-hidden="true"><i>BA</i><i>BE</i></span>);
+    return <IconeBalao />;
+  };
+
   const areas = (
-    <section aria-label="Áreas para aprender">
-      <h2 className="aluno-secao-titulo">🎓 Escolha uma área para aprender:</h2>
+    <section aria-label="Áreas de aprendizado">
+      <div className="aluno-secao-cabecalho">
+        <h2 className="aluno-secao-titulo"><span className="aluno-icone-livro pequeno"><IconeLivro /></span> Áreas de aprendizado</h2>
+        {aba === "inicio" && (
+          <button type="button" className="aluno-ver-todas" onClick={() => setAba("aprender")}>Ver todas <span aria-hidden="true">→</span></button>
+        )}
+      </div>
       <div className="aluno-areas">
         {TRILHAS.map((t) => (
-          <button key={t.id} type="button" className={`aluno-area ${t.classe}`} onClick={() => abrirTrilha(t)}>
-            <span className="aluno-area-icone" aria-hidden="true">{t.icone}</span>
+          <button key={t.id} type="button" className={`aluno-area ${t.classe}`} onClick={() => abrirTrilha(t)} aria-label={`${t.nome}. ${t.descricao}`}>
+            {progresso.concluidas.includes(t.id) && <span className="aluno-feito" aria-label="Concluída">✓</span>}
+            <span className="aluno-area-icone" aria-hidden="true">{iconeArea(t.id)}</span>
             <strong>{t.nome}</strong>
-            <span>{t.descricao}</span>
-            {progresso.concluidas.includes(t.id) && <span className="aluno-feito">✓ Concluída</span>}
             <span className="aluno-seta" aria-hidden="true">→</span>
           </button>
         ))}
+      </div>
+    </section>
+  );
+
+  const rodapeProgresso = (
+    <section className="aluno-rodape" aria-label="Sequência e conquistas">
+      <div className="aluno-rodape-item">
+        <span className="aluno-rodape-trofeu"><IconeTrofeu /></span>
+        <div>
+          <span>Sequência de dias</span>
+          <strong><IconeChama /> {progresso.sequencia} {progresso.sequencia === 1 ? "dia" : "dias"}</strong>
+        </div>
+      </div>
+      <div className="aluno-rodape-divisor" aria-hidden="true" />
+      <div className="aluno-rodape-item">
+        <div>
+          <span>Suas Conquistas</span>
+          <strong className="aluno-conquistas-linha">
+            <span className="aluno-medalhas" aria-hidden="true">
+              <IconeMedalha cor="#ff8a00" /><IconeMedalha cor="#14b8a6" /><IconeMedalha cor="#a855f7" />
+            </span>
+            {progresso.concluidas.length} {progresso.concluidas.length === 1 ? "conquista" : "conquistas"}
+          </strong>
+        </div>
       </div>
     </section>
   );
@@ -151,23 +199,23 @@ export default function Aluno({ nome }: { nome: string }) {
           <span>Língua<strong>Viva</strong></span>
         </div>
         <nav aria-label="Menu do aluno">
-          {([["inicio", "🏠", "Início"], ["aprender", "📖", "Aprender"], ["progresso", "🏆", "Progresso"], ["perfil", "👤", "Perfil"]] as [Aba, string, string][]).map(([id, icone, rotulo]) => (
+          {([["inicio", <IconeCasa key="i" />, "Início"], ["aprender", <IconeLivro key="a" />, "Aprender"], ["progresso", <IconeTrofeu key="p" />, "Progresso"], ["perfil", <IconePessoa key="u" />, "Perfil"]] as [Aba, ReactNode, string][]).map(([id, icone, rotulo]) => (
             <button key={id} type="button" className={aba === id && !trilha ? "ativo" : ""} onClick={() => { setAba(id); fecharTrilha(); }}>
-              <span aria-hidden="true">{icone}</span> {rotulo}
+              <span className="aluno-nav-icone" aria-hidden="true">{icone}</span> {rotulo}
             </button>
           ))}
         </nav>
+        <div className="aluno-sidebar-rodape">
+          <span className="aluno-sidebar-coracao"><IconeCoracao /></span>
+          <p>Aprender<br />também é se<br />divertir! <span className="aluno-coracao-cheio" aria-hidden="true">♥</span></p>
+          <div className="aluno-sidebar-acoes">
+            <button type="button" onClick={voltarSite}>Voltar ao site</button>
+            <button type="button" onClick={sair}>Sair</button>
+          </div>
+        </div>
       </aside>
 
       <main className="aluno-main">
-        <header className="aluno-topo">
-          <h1>👋 Olá, {primeiroNome}! Vamos aprender juntos?</h1>
-          <div className="aluno-topo-acoes">
-            <span className="aluno-xp">⭐ {progresso.xp} XP</span>
-            <button type="button" onClick={voltarSite}>← Voltar ao site</button>
-            <button type="button" onClick={sair}>Sair</button>
-          </div>
-        </header>
 
         {trilha ? (
           <section className="aluno-atividade" aria-label={`Atividade de ${trilha.nome}`}>
@@ -276,39 +324,44 @@ export default function Aluno({ nome }: { nome: string }) {
             </div>
           </section>
         ) : (
+          aba === "aprender" ? (
+            <div className="aluno-aprender">
+              {areas}
+              {rodapeProgresso}
+            </div>
+          ) : (
           <div className="aluno-conteudo">
-            <div className="aluno-coluna">
+            <div className="aluno-topo-grade">
               <section className="aluno-banner">
-                <div>
-                  <h2>Vamos aprender <strong>brincando!</strong></h2>
+                <span className="aluno-estrela e1" aria-hidden="true">★</span>
+                <span className="aluno-estrela e2" aria-hidden="true">★</span>
+                <span className="aluno-estrela e3" aria-hidden="true">★</span>
+                <div className="aluno-banner-texto">
+                  <h1>Olá, {primeiroNome}!</h1>
+                  <p>Vamos aprender juntos?</p>
                   <button type="button" className="aluno-botao banner" onClick={() => abrirTrilha(TRILHAS.find((t) => !progresso.concluidas.includes(t.id)) ?? TRILHAS[0])}>
-                    ▶ Continuar aprendendo
+                    <span className="aluno-play" aria-hidden="true">▶</span> Continuar aprendendo
                   </button>
                 </div>
                 <img src={raposaMenina} alt="Mascote raposa do LínguaViva acenando" />
               </section>
-              {areas}
-            </div>
-            <aside className="aluno-lateral">
-              <section className="aluno-mini progresso">
-                <h3>Seu Progresso</h3>
-                <div className="aluno-anel" style={{ background: `conic-gradient(#22c55e ${percentual}%, #dbeafe ${percentual}%)` }}>
+              <section className="aluno-progresso-card" aria-label="Seu progresso">
+                <div className="aluno-progresso-topo">
+                  <button type="button" className="aluno-avatar" onClick={() => setAba("perfil")} aria-label={`Perfil de ${primeiroNome}`}>
+                    {primeiroNome.charAt(0).toUpperCase()}
+                  </button>
+                </div>
+                <h2>Seu progresso</h2>
+                <div className="aluno-anel" role="progressbar" aria-valuenow={percentual} aria-valuemin={0} aria-valuemax={100} aria-label={`${percentual}% das atividades concluídas`} style={{ background: `conic-gradient(#22c55e ${percentual}%, #dbeafe ${percentual}%)` }}>
                   <span>{percentual}%</span>
                 </div>
-                <p>Você já completou {percentual}% das atividades!</p>
+                <p>Você já completou<br />{percentual}% das atividades!</p>
               </section>
-              <section className="aluno-mini sequencia">
-                <h3>📅 Sequência de dias</h3>
-                <strong>🔥 {progresso.sequencia} {progresso.sequencia === 1 ? "dia" : "dias"}</strong>
-                <p>{progresso.sequencia ? "Parabéns por manter sua sequência!" : "Faça uma atividade para começar!"}</p>
-              </section>
-              <section className="aluno-mini conquistas">
-                <h3>🏆 Suas Conquistas</h3>
-                <div className="aluno-medalhas" aria-hidden="true">🥇 📖 ⭐</div>
-                <p>{progresso.concluidas.length} {progresso.concluidas.length === 1 ? "conquista desbloqueada" : "conquistas desbloqueadas"}!</p>
-              </section>
-            </aside>
+            </div>
+            {areas}
+            {rodapeProgresso}
           </div>
+          )
         )}
       </main>
     </div>

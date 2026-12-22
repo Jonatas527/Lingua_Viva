@@ -1,39 +1,76 @@
-.aluno-layout{display:flex;min-height:100vh;background:#eef6ff;color:#102e5c;font-family:inherit}
-.aluno-sidebar{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid #dbeafe;padding:20px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;box-sizing:border-box}
-.aluno-logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;color:#1677d2}
-.aluno-logo img{width:46px;height:46px;object-fit:contain}
-.aluno-logo strong{color:#ff8a00}
-.aluno-sidebar nav{display:grid;gap:8px}
-.aluno-sidebar nav button{border:0;background:transparent;color:#102e5c;text-align:left;font-size:17px;font-weight:700;padding:13px 16px;border-radius:14px;cursor:pointer}
-.aluno-sidebar nav button.ativo{background:#1677d2;color:#fff}
-.aluno-main{flex:1;min-width:0;padding:0 24px 32px}
-.aluno-topo{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#e3f0ff;margin:0 -24px 20px;padding:16px 24px}
-.aluno-topo h1{font-size:clamp(22px,3vw,32px);margin:0}
-.aluno-topo-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.aluno-topo-acoes button{border:1px solid #bcd8f5;background:#fff;color:#102e5c;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer}
-.aluno-xp{background:#fff7e6;border:1px solid #ffd9a0;border-radius:999px;padding:9px 15px;font-weight:800}
-.aluno-conteudo{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
-.aluno-banner{background:linear-gradient(120deg,#bfe3ff,#e8f7ff);border-radius:24px;padding:26px 26px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;overflow:hidden}
-.aluno-banner>div{padding-bottom:26px}
-.aluno-banner h2{font-size:clamp(30px,4.5vw,52px);line-height:1.08;margin:0 0 20px}
-.aluno-banner h2 strong{color:#ff7a00}
-.aluno-banner img{width:min(330px,46%);object-fit:contain;align-self:flex-end;margin-bottom:-6px;filter:drop-shadow(0 12px 16px rgba(16,46,92,.20))}
-.aluno-secao-titulo{font-size:22px;margin:24px 0 14px}
-.aluno-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.aluno-area{border:1px solid #dbeafe;border-radius:20px;padding:20px 14px;display:grid;justify-items:center;gap:8px;text-align:center;color:#102e5c;cursor:pointer;font:inherit}
+.aluno-layout{display:flex;min-height:100vh;background:#f2f9ff;color:#102e5c;font-family:inherit}
+.aluno-sidebar{width:196px;flex:0 0 196px;background:linear-gradient(180deg,#0d56b8 0%,#0a4496 55%,#073a80 100%);color:#fff;padding:26px 16px 20px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh;box-sizing:border-box;overflow:hidden}
+.aluno-logo{display:grid;justify-items:center;gap:4px;font-size:25px;font-weight:800;color:#fff;text-align:center}
+.aluno-logo img{width:72px;height:72px;object-fit:contain}
+.aluno-logo strong{color:#ff9a1f}
+.aluno-sidebar nav{display:grid;gap:6px}
+.aluno-sidebar nav button{border:0;background:transparent;color:#dbeafe;text-align:left;font-size:16.5px;font-weight:700;padding:12px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:12px;font-family:inherit}
+.aluno-sidebar nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+.aluno-sidebar nav button.ativo{background:#1e90e8;color:#fff}
+.aluno-nav-icone{display:inline-flex;width:22px;height:22px;flex:0 0 22px}
+.aluno-nav-icone svg{width:100%;height:100%}
+.aluno-sidebar-rodape{margin-top:auto;text-align:center;position:relative;padding-top:18px}
+.aluno-sidebar-rodape::before{content:"";position:absolute;left:-40px;right:-40px;bottom:-70px;height:190px;background:radial-gradient(ellipse at 50% 0%,rgba(96,180,255,.45),rgba(96,180,255,0) 70%);border-radius:50%;pointer-events:none}
+.aluno-sidebar-coracao{display:inline-flex;width:26px;height:26px;color:#bcd8f5}
+.aluno-sidebar-coracao svg{width:100%;height:100%}
+.aluno-sidebar-rodape p{margin:8px 0 14px;font-size:15px;line-height:1.45;color:#eaf4ff;position:relative}
+.aluno-coracao-cheio{color:#ff6b81}
+.aluno-sidebar-acoes{display:flex;gap:8px;justify-content:center;position:relative}
+.aluno-sidebar-acoes button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#dbeafe;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.aluno-sidebar-acoes button:hover{background:rgba(255,255,255,.14);color:#fff}
+.aluno-main{flex:1;min-width:0;padding:22px 26px 30px;box-sizing:border-box}
+.aluno-conteudo,.aluno-aprender{display:grid;gap:20px;max-width:1180px;margin:0 auto}
+.aluno-topo-grade{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:20px;align-items:stretch}
+.aluno-banner{position:relative;overflow:hidden;border-radius:28px;padding:34px 36px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;background:radial-gradient(420px 240px at 88% -10%,#7cc4ff 0%,rgba(124,196,255,0) 70%),radial-gradient(520px 300px at 30% 115%,#a8dcff 0%,rgba(168,220,255,0) 70%),linear-gradient(115deg,#cdeaff 0%,#a9dcff 55%,#8fd0ff 100%)}
+.aluno-banner::after{content:"";position:absolute;right:-90px;bottom:-130px;width:430px;height:300px;background:radial-gradient(ellipse at center,rgba(30,144,232,.5),rgba(30,144,232,0) 70%);border-radius:50%}
+.aluno-banner-texto{position:relative;z-index:1;padding-bottom:36px}
+.aluno-banner h1{font-size:clamp(34px,4.2vw,50px);line-height:1.05;margin:0;color:#0b2f5e;font-weight:900}
+.aluno-banner-texto p{font-size:clamp(20px,2.4vw,27px);margin:8px 0 24px;color:#164a7d;font-weight:600}
+.aluno-banner img{position:relative;z-index:1;width:min(300px,44%);object-fit:contain;align-self:flex-end;margin-bottom:-4px;filter:drop-shadow(0 12px 16px rgba(16,46,92,.20))}
+.aluno-estrela{position:absolute;color:#fff;z-index:0}
+.aluno-estrela.e1{top:34px;left:46%;font-size:26px}
+.aluno-estrela.e2{top:56px;right:9%;font-size:22px}
+.aluno-estrela.e3{bottom:52px;left:38%;font-size:17px;opacity:.85}
+.aluno-botao.banner{background:#ff8a00;border:0;color:#fff;border-radius:999px;padding:15px 30px;font-size:18px;display:inline-flex;align-items:center;gap:12px;box-shadow:0 8px 18px rgba(255,122,0,.35)}
+.aluno-botao.banner:hover{background:#f57d00}
+.aluno-play{background:#ffab4a;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;padding-left:2px;box-sizing:border-box}
+.aluno-progresso-card{background:#fff;border:1px solid #e1eefb;border-radius:28px;padding:16px 20px 24px;text-align:center;box-shadow:0 10px 28px rgba(16,46,92,.07);display:flex;flex-direction:column;align-items:center}
+.aluno-progresso-topo{align-self:stretch;display:flex;justify-content:flex-end}
+.aluno-avatar{width:44px;height:44px;border-radius:50%;border:2px solid #bcd8f5;background:#e3f0ff;color:#0d56b8;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit}
+.aluno-progresso-card h2{font-size:22px;margin:6px 0 18px;color:#0b2f5e}
+.aluno-anel{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
+.aluno-anel span{background:#fff;width:114px;height:114px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;color:#0b2f5e}
+.aluno-progresso-card p{margin:18px 0 0;font-size:16.5px;line-height:1.45;color:#164a7d;font-weight:600}
+.aluno-secao-cabecalho{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}
+.aluno-secao-titulo{font-size:24px;margin:0;display:flex;align-items:center;gap:10px;color:#0b2f5e}
+.aluno-icone-livro{display:inline-flex;color:#1677d2}
+.aluno-icone-livro svg{width:52px;height:52px}
+.aluno-icone-livro.pequeno svg{width:28px;height:28px}
+.aluno-ver-todas{border:0;background:transparent;color:#1677d2;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;padding:8px 4px}
+.aluno-areas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.aluno-area{position:relative;border:1px solid #e1eefb;border-radius:24px;padding:26px 12px 20px;display:grid;justify-items:center;gap:12px;text-align:center;color:#102e5c;cursor:pointer;font:inherit;box-shadow:0 6px 18px rgba(16,46,92,.05)}
+.aluno-area:hover{border-color:#bcd8f5}
 .aluno-area strong{font-size:20px}
-.aluno-area-icone{font-size:34px;font-weight:900;min-height:44px}
-.area-letras{background:#e3efff}.area-sons{background:#fff3cf}.area-palavras{background:#dff7e8}.area-silabas{background:#f1e6ff}.area-fonetica{background:#e3efff}
-.aluno-seta{background:#1677d2;color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900}
-.aluno-feito{color:#15803d;font-weight:800}
-.aluno-lateral{display:grid;gap:16px}
-.aluno-mini{background:#fff;border:1px solid #dbeafe;border-radius:20px;padding:18px;text-align:center}
-.aluno-mini h3{margin:-18px -18px 16px;padding:12px;border-radius:20px 20px 0 0;background:#1677d2;color:#fff;text-align:left}
-.aluno-mini.sequencia h3{background:#fbbf24;color:#102e5c}
-.aluno-mini.sequencia strong{font-size:30px}
-.aluno-anel{width:118px;height:118px;border-radius:50%;margin:0 auto;display:grid;place-items:center}
-.aluno-anel span{background:#fff;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900}
-.aluno-medalhas{font-size:38px;letter-spacing:8px}
+.aluno-area-icone{display:grid;place-items:center;min-height:58px}
+.aluno-area-icone>svg{width:58px;height:58px}
+.aluno-abc{font-size:44px;font-weight:900;color:#1677d2;letter-spacing:1px;line-height:1}
+.aluno-abc span{color:#38a3e8}
+.aluno-silabas{display:flex;gap:6px}
+.aluno-silabas i{font-style:normal;font-weight:900;font-size:21px;color:#fff;background:#1677d2;border-radius:10px;padding:9px 10px;transform:rotate(-5deg)}
+.aluno-silabas i:last-child{background:#ff8a00;transform:rotate(5deg)}
+.area-letras{background:#e8f2ff}.area-sons{background:#fff4d6}.area-palavras{background:#e2f8e9}.area-silabas{background:#f1e9ff}.area-fonetica{background:#e8f2ff}
+.aluno-seta{background:#1677d2;color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px}
+.aluno-feito{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.aluno-rodape{background:#fff;border:1px solid #e1eefb;border-radius:24px;padding:16px 30px;display:flex;align-items:center;gap:30px;box-shadow:0 6px 18px rgba(16,46,92,.05)}
+.aluno-rodape-item{display:flex;align-items:center;gap:16px;flex:1}
+.aluno-rodape-item span{font-size:16.5px;font-weight:700;color:#164a7d}
+.aluno-rodape-item strong{display:flex;align-items:center;gap:8px;font-size:20px;margin-top:3px;color:#0b2f5e}
+.aluno-rodape-item strong svg{width:24px;height:24px}
+.aluno-rodape-trofeu{display:inline-flex;width:46px;height:46px;color:#f5a400}
+.aluno-rodape-trofeu svg{width:100%;height:100%}
+.aluno-rodape-divisor{width:1px;align-self:stretch;background:#dbeafe}
+.aluno-medalhas{display:inline-flex;gap:6px}
+.aluno-medalhas svg{width:30px;height:30px}
 .aluno-atividade{max-width:760px;margin:0 auto}
 .aluno-atividade-topo{display:flex;align-items:center;gap:14px;font-weight:900;margin-bottom:18px}
 .aluno-fechar{border:0;background:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;color:#102e5c}
@@ -48,7 +85,6 @@
 .aluno-botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .aluno-botao{border:2px solid #bcd8f5;background:#fff;color:#102e5c;border-radius:16px;padding:14px 26px;font-size:17px;font-weight:900;cursor:pointer}
 .aluno-botao.principal{background:#ff8a00;border-color:#ff8a00;color:#fff}
-.aluno-botao.banner{background:#1677d2;border-color:#1677d2;color:#fff;border-radius:999px}
 .aluno-botao.audio{background:#e3efff}
 .aluno-botao:disabled{opacity:.45;cursor:not-allowed}
 .aluno-opcoes{display:grid;gap:12px;margin:20px 0;text-align:left}
@@ -68,17 +104,33 @@
 .aluno-pagina{max-width:760px;margin:0 auto}
 .aluno-perfil-raposa{width:min(310px,88%);margin:-10px auto -6px;display:block;filter:drop-shadow(0 12px 16px rgba(16,46,92,.18))}
 .aluno-nota{color:#526b8c}
-@media(max-width:900px){.aluno-conteudo{grid-template-columns:1fr}.aluno-lateral{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:1080px){
+  .aluno-areas{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .aluno-topo-grade{grid-template-columns:1fr}
+  .aluno-progresso-card{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding:18px 22px}
+  .aluno-progresso-topo{display:none}
+  .aluno-progresso-card h2{width:100%;margin:0}
+  .aluno-anel{width:104px;height:104px}
+  .aluno-anel span{width:78px;height:78px;font-size:24px}
+  .aluno-progresso-card p{margin:0;text-align:left}
+}
 @media(max-width:680px){
-  .aluno-layout{display:block;padding-bottom:78px}
-  .aluno-sidebar{position:fixed;inset:auto 0 0 0;width:auto;height:auto;z-index:20;padding:8px;border-right:0;border-top:1px solid #dbeafe}
-  .aluno-logo{display:none}
-  .aluno-sidebar nav{grid-template-columns:repeat(4,1fr)}
-  .aluno-sidebar nav button{text-align:center;padding:10px 4px;font-size:14px}
-  .aluno-main{padding:0 14px 24px}
-  .aluno-topo{margin:0 -14px 16px;padding:14px}
-  .aluno-banner{padding:20px 16px 0}
-  .aluno-banner>div{padding-bottom:20px}
-  .aluno-banner img{width:min(175px,44%)}
+  .aluno-layout{display:block;padding-bottom:84px}
+  .aluno-sidebar{position:fixed;inset:auto 0 0 0;width:auto;height:auto;z-index:20;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .aluno-logo,.aluno-sidebar-rodape{display:none}
+  .aluno-sidebar nav{grid-template-columns:repeat(4,1fr);gap:4px}
+  .aluno-sidebar nav button{flex-direction:column;gap:3px;text-align:center;justify-content:center;padding:8px 4px;font-size:13px;border-radius:16px}
+  .aluno-nav-icone{width:21px;height:21px;flex-basis:21px}
+  .aluno-main{padding:14px 14px 24px}
+  .aluno-banner{padding:24px 20px 0;border-radius:24px}
+  .aluno-banner-texto{padding-bottom:24px}
+  .aluno-banner img{width:min(160px,42%)}
+  .aluno-botao.banner{padding:12px 20px;font-size:16px}
+  .aluno-areas{grid-template-columns:repeat(2,1fr);gap:12px}
+  .aluno-area{padding:20px 10px 16px}
+  .aluno-rodape{flex-direction:column;align-items:stretch;gap:14px;padding:16px 20px}
+  .aluno-rodape-divisor{width:auto;height:1px}
   .aluno-cartao,.aluno-feedback{padding:22px 16px}
 }
